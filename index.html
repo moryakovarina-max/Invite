@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Приглашение на День Рождения</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap');
+    body { background-color: #7b8474; font-family: 'Montserrat', sans-serif; color: #2c3029; margin: 0; padding: 30px 15px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .container { width: 100%; max-width: 420px; }
+    .card { background: #fdfcf7; padding: 45px 30px; border-radius: 2px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); position: relative; border: 1px solid rgba(0, 0, 0, 0.05); }
+    .top-date-label { font-size: 0.75rem; letter-spacing: 2px; text-align: center; color: #7b8474; margin-bottom: 15px; font-weight: 500; }
+    .main-title { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 400; color: #1a1c18; text-align: center; margin: 0 0 15px 0; text-transform: uppercase; letter-spacing: 1px; }
+    .section-heading { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 400; color: #1a1c18; text-align: center; margin: 40px 0 20px 0; text-transform: uppercase; }
+    .subtitle { text-align: center; font-size: 0.85rem; color: #6b7066; margin-bottom: 35px; line-height: 1.6; font-weight: 400; }
+    .intro-text { text-align: center; font-size: 0.9rem; line-height: 1.6; color: #3e423a; margin-bottom: 30px; }
+    .input-group { margin-bottom: 24px; }
+    label { display: block; margin-bottom: 8px; font-weight: 400; color: #1a1c18; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+    input[type="text"], textarea { width: 100%; padding: 12px 0; border: none; border-bottom: 1px solid #7b8474; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: #1a1c18; background-color: transparent; box-sizing: border-box; transition: all 0.3s ease; border-radius: 0; }
+    input[type="text"]:focus, textarea:focus { outline: none; border-bottom-color: #1a1c18; }
+    input[type="text"]::placeholder, textarea::placeholder { color: #b0b5ac; font-weight: 300; }
+    .btn-primary { width: 100%; padding: 14px; background-color: #7b8474; color: #ffffff; border: none; border-radius: 2px; font-family: 'Montserrat', sans-serif; font-weight: 400; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: all 0.3s ease; margin-top: 15px; }
+    .btn-primary:hover { background-color: #5d6657; }
+    .calendar-section { border-top: 1px solid #eae6df; border-bottom: 1px solid #eae6df; padding: 15px 0; margin: 30px 0; }
+    .calendar-line { display: flex; justify-content: space-around; text-align: center; }
+    .cal-day-label { font-size: 0.7rem; color: #b0b5ac; text-transform: uppercase; letter-spacing: 1px; }
+    .cal-day-label span { display: block; font-size: 0.6rem; opacity: 0.7; }
+    .cal-day-label .cal-num { font-size: 1.4rem; font-family: 'Cormorant Garamond', serif; margin-top: 4px; color: #b0b5ac; }
+    .cal-day-label.active .cal-num { color: #1a1c18; position: relative; z-index: 1; }
+    .cal-day-label.active .cal-num::after { content: ''; position: absolute; width: 32px; height: 32px; border: 1.5px solid #a34848; border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-5deg); z-index: -1; }
+    .cal-day-label.active { color: #1a1c18; }
+    .bg-large-text { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; color: #7b8474; opacity: 0.15; text-align: center; letter-spacing: 8px; margin-top: 25px; margin-bottom: -20px; font-weight: 300; }
+    .details-box { text-align: center; padding: 15px 0; position: relative; z-index: 2; }
+    .restaurant-name { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #1a1c18; margin: 0 0 5px 0; }
+    .insta-tag { color: #7b8474; font-size: 0.8rem; margin: 0 0 15px 0; font-weight: 500; }
+    .address-text { font-size: 0.85rem; line-height: 1.5; color: #555c50; padding: 0 10px; }
+    .media-frame { width: 100%; margin: 30px 0; border: 1px solid rgba(123, 132, 116, 0.2); padding: 6px; background-color: #fff; box-sizing: border-box; }
+    .styled-img { width: 100%; height: auto; max-height: 280px; object-fit: cover; display: block; }
+    .warm-words { text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; color: #1a1c18; font-size: 1.2rem; margin: 20px 0; }
+    .congrats-eff { text-align: center; color: #7b8474; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 20px; }
+    .hidden { display: none !important; }
+    @keyframes fadeInPage { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    #invitation-section:not(.hidden) { animation: fadeInPage 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+    .countdown-container { margin: 25px 0; padding: 15px; background-color: rgba(123, 132, 116, 0.08); border-radius: 2px; }
+    .timer-box { margin-bottom: 12px; text-align: center; }
+    .timer-box:last-child { margin-bottom: 0; }
+    .timer-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #555c50; margin-bottom: 4px; }
+    .timer-digits { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: #1a1c18; letter-spacing: 1px; }
+    .photo-request-group { margin-top: 30px; background-color: rgba(123, 132, 116, 0.05); padding: 15px; border-left: 2px solid #7b8474; }
+    .photo-request-group label { text-transform: none; letter-spacing: 0; line-height: 1.5; font-size: 0.85rem; color: #3e423a; margin-bottom: 12px; }
+    .checkbox-wrapper { display: flex; align-items: center; gap: 10px; }
+    .checkbox-wrapper input[type="checkbox"] { accent-color: #7b8474; width: 16px; height: 16px; cursor: pointer; }
+    .checkbox-wrapper .checkbox-custom-label { margin: 0; font-size: 0.8rem; color: #1a1c18; font-weight: 500; text-transform: none; letter-spacing: 0; cursor: pointer; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div id="quiz-section" class="card">
+    <div class="top-date-label">27.06.2026</div>
+    <h2 class="main-title">Встреча по ассоциациям</h2>
+    <p class="subtitle">Прежде чем откроются детали вечера, ответьте на 4 вопроса обо мне:</p>
+    <form id="assoc-form">
+      <div class="input-group">
+        <label>1. Какой я цвет?</label>
+        <input type="text" id="q1" placeholder="Твой ответ..." required>
+      </div>
+      <div class="input-group">
+        <label>2. Какое я число?</label>
+        <input type="text" id="q2" placeholder="Твой ответ..." required>
+      </div>
+      <div class="input-group">
+        <label>3. Какое я качество / черта характера?</label>
+        <input type="text" id="q3" placeholder="Твой ответ..." required>
+      </div>
+      <div class="input-group">
+        <label>4. Какой я праздник?</label>
+        <input type="text" id="q4" placeholder="Твой ответ..." required>
+      </div>
+      <button type="button" id="submit-quiz-btn" class="btn-primary">Узнать детали</button>
+    </form>
+  </div>
+
+  <div id="invitation-section" class="card hidden">
+    <div class="congrats-eff">Абсолютно верно</div>
+    <h1 class="main-title">День Рождения</h1>
+    <p class="intro-text">Я хочу разделить этот важный день вместе с вами — моими близкими и родными людьми. Жду каждого из вас.</p>
+    <div class="countdown-container">
+      <div class="timer-box">
+        <div class="timer-label">До Дня Рождения (26.06):</div>
+        <div id="timer-bday" class="timer-digits">00д 00ч 00м 00с</div>
+      </div>
+      <div class="timer-box">
+        <div class="timer-label">До празднования (27.06):</div>
+        <div id="timer-party" class="timer-digits">00д 00ч 00м 00с</div>
+      </div>
+    </div>
+    <div class="calendar-section">
+      <div class="calendar-line">
+        <div class="cal-day-label">четверг<span>июнь</span><span class="cal-num">25</span></div>
+        <div class="cal-day-label">пятница<span>июнь</span><span class="cal-num">26</span></div>
+        <div class="cal-day-label active">суббота<span>июнь</span><span class="cal-num">27</span></div>
+      </div>
+    </div>
+    <div class="bg-large-text">LOCATION</div>
+    <div class="details-box">
+      <p class="restaurant-name">Ресторан "Manana"</p>
+      <p class="insta-tag">@manana.tashkent</p>
+      <p class="address-text">Мирабадский район, проспект Амира Темура, 22/5</p>
+    </div>
+    <div class="media-frame">
+      <img src="https://sun-group.asia/wp-content/uploads/2025/05/Manana-%D0%90%D0%BB%D1%8C%D0%B1%D0%BE%D0%BC-%D0%B2%D0%B8%D0%B7%D1%83%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B9-%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F-11-1024x682.jpg" alt="Интерьер Manana" class="styled-img">
+    </div>
+    <div class="bg-large-text">DETAILS</div>
+    <p class="warm-words">Теплые разговоры, вино и незабываемый вечер.</p>
+    <h3 class="section-heading">Анкета гостя</h3>
+    <form id="final-form">
+      <input type="hidden" id="hidden-q1">
+      <input type="hidden" id="hidden-q2">
+      <input type="hidden" id="hidden-q3">
+      <input type="hidden" id="hidden-q4">
+      <div class="input-group">
+        <label for="guest-name">Ваше имя и фамилия *</label>
+        <input type="text" id="guest-name" placeholder="Твой ответ..." required>
+      </div>
+      <div class="input-group">
+        <label for="wishes">Напиши для меня пожелания </label>
+        <textarea id="wishes" rows="3" placeholder="мне будет приятно"></textarea>
+      </div>
+      <div class="input-group photo-request-group">
+        <label>И еще маленькая просьба: обязательно делайте побольше фото и видео на память на самом празднике!</label>
+        <div class="checkbox-wrapper">
+          <input type="checkbox" id="photo-agree" checked>
+          <label for="photo-agree" class="checkbox-custom-label">Обещаю заполнить всю галерею телефона!</label>
+        </div>
+      </div>
+      <button type="submit" id="tg-send-btn" class="btn-primary">Подтвердить присутствие</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const TG_TOKEN = "8528864392:AAHCFoBSBbwW5bZrsXjgFWyMRZm4x0UdbP4"; 
+  const TG_CHAT_ID = "144837816";   
+
+  document.getElementById('submit-quiz-btn').addEventListener('click', function() {
+    const q1 = document.getElementById('q1').value.trim();
+    const q2 = document.getElementById('q2').value.trim();
+    const q3 = document.getElementById('q3').value.trim();
+    const q4 = document.getElementById('q4').value.trim();
+
+    if (q1 && q2 && q3 && q4) {
+      document.getElementById('hidden-q1').value = q1;
+      document.getElementById('hidden-q2').value = q2;
+      document.getElementById('hidden-q3').value = q3;
+      document.getElementById('hidden-q4').value = q4;
+      document.getElementById('quiz-section').classList.add('hidden');
+      document.getElementById('invitation
